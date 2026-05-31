@@ -1,0 +1,71 @@
+# Network Topology & Security Configuration
+network:
+  topology:
+    internet:
+      type: external_network
+    corporate_network:
+      type: internal_network
+      cidr: "192.168.1.0/24"
+
+  devices:
+    cisco_asa:
+      role: perimeter_firewall
+      position: between_internet_and_internal
+      policies:
+        - allow_outbound_web: true
+        - allow_internal_communication: true
+        - block_inbound_initiations: true
+
+    fortinet_fgt:
+      role: deep_packet_inspection
+      position: between_cisco_asa_and_internal
+      policies:
+        - detect_malware: true
+        - block_social_media: true
+        - log_all_traffic: true
+
+security:
+  policies:
+    approved_websites:
+      - "google.com"
+      - "github.com"
+      - "stackoverflow.com"
+      - "wikipedia.org"
+      - "amazon.com"
+
+    blocked_websites:
+      - "facebook.com"
+      - "twitter.com"
+      - "tiktok.com"
+      - "instagram.com"
+      - "youtube.com"
+
+    malware_signatures:
+      - pattern: "exe"
+        action: block
+        source: external
+      - pattern: "malware_hash_*"
+        action: block
+        source: any
+
+traffic:
+  flows:
+    permitted_web:
+      source: internal_user
+      destination: approved_website
+      protocol: "HTTP/HTTPS"
+      result: allow
+
+    malware_blocked:
+      source: external_attacker
+      destination: internal_network
+      payload: malicious_executable
+      result: block
+      detector: fortinet_fgt
+
+    social_media_restricted:
+      source: internal_user
+      destination: social_media_site
+      protocol: "HTTP/HTTPS"
+      result: block
+      reason: policy_violation

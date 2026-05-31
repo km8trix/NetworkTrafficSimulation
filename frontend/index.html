@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Network Traffic Simulation - Cisco & Fortinet</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.23.0/cytoscape.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>Network Traffic Simulation</h1>
+        <p>Enterprise Security: Cisco ASA & Fortinet FortiGate Integration</p>
+      </header>
+
+      <div class="main-content">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <div class="scenarios-panel">
+            <h2>Scenarios</h2>
+            <div class="scenario-list">
+              <div class="scenario-item" data-scenario="permitted_web">
+                <h3>Web Traffic</h3>
+                <p>Permitted web browsing through corporate infrastructure</p>
+                <button class="btn btn-primary run-btn">Run</button>
+              </div>
+              <div class="scenario-item" data-scenario="malware_blocked">
+                <h3>Malware Blocked</h3>
+                <p>Detect and block malicious traffic at the edge</p>
+                <button class="btn btn-primary run-btn">Run</button>
+              </div>
+              <div class="scenario-item" data-scenario="social_media">
+                <h3>Social Media</h3>
+                <p>Block social media platforms by company policy</p>
+                <button class="btn btn-primary run-btn">Run</button>
+              </div>
+            </div>
+            <button class="btn btn-secondary reset-btn" id="reset-btn">
+              Reset All
+            </button>
+          </div>
+        </aside>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard">
+          <!-- Network Visualization -->
+          <section class="visualization-section">
+            <h2>Network Topology & Traffic Flow</h2>
+            <div id="cy" class="network-graph"></div>
+          </section>
+
+          <!-- Device Status -->
+          <section class="status-section">
+            <div class="status-grid">
+              <div class="device-card cisco-card">
+                <h3>Cisco ASA</h3>
+                <div id="cisco-status" class="status-info">
+                  <p>
+                    Status: <span class="status-indicator online">Online</span>
+                  </p>
+                  <p>Allowed: <span id="cisco-allowed">0</span></p>
+                  <p>Denied: <span id="cisco-denied">0</span></p>
+                </div>
+              </div>
+              <div class="device-card fortinet-card">
+                <h3>Fortinet FortiGate</h3>
+                <div id="fortinet-status" class="status-info">
+                  <p>
+                    Status: <span class="status-indicator online">Online</span>
+                  </p>
+                  <p>Blocked: <span id="fortinet-blocked">0</span></p>
+                  <p>Allowed: <span id="fortinet-allowed">0</span></p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Results Table -->
+          <section class="results-section">
+            <h2>Traffic Analysis Results</h2>
+            <div class="table-container">
+              <table id="results-table" class="results-table">
+                <thead>
+                  <tr>
+                    <th>Flow ID</th>
+                    <th>Source</th>
+                    <th>Destination</th>
+                    <th>Protocol</th>
+                    <th>Cisco Decision</th>
+                    <th>Fortinet Decision</th>
+                    <th>Final Decision</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Event Log -->
+          <section class="log-section">
+            <h2>Security Event Log</h2>
+            <div id="event-log" class="event-log">
+              <p class="log-empty">
+                No events yet. Run a scenario to see security events.
+              </p>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="assets/js/api-client.js"></script>
+    <script src="assets/js/visualization.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+  </body>
+</html>

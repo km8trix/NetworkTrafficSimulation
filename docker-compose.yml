@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: nts-backend
+    ports:
+      - "5001:5000"
+    environment:
+      - FLASK_ENV=development
+      - FLASK_APP=api/app.py
+    volumes:
+      - ./backend:/app
+    networks:
+      - nts-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: nts-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - nts-network
+    restart: unless-stopped
+
+networks:
+  nts-network:
+    driver: bridge
